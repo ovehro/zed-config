@@ -1,22 +1,51 @@
-// Zed keymap
-//
-// For information on binding keys, see the Zed
-// documentation: https://zed.dev/docs/key-bindings
-//
-// To see the default key bindings run `zed: open default keymap`
-// from the command palette.
 [
   {
-    "context": "Workspace",
-    "bindings": {
-      // "shift shift": "file_finder::Toggle"
+    "unbind": {
+      "ctrl-k ctrl-o": "workspace::Open",
+      "ctrl-q": "zed::Quit"
     },
+    "bindings": {
+      "ctrl-d": "editor::DuplicateSelection",
+      "ctrl-shift-o": "workspace::Open",
+      "ctrl-alt-shift-v": "workspace::ToggleVimMode"
+    }
   },
   {
-    "context": "Editor && vim_mode == insert",
-    "bindings": {
-      // "j k": "vim::NormalBefore"
+    "context": "Workspace",
+    "unbind": {
+      "ctrl-r": [
+        "projects::OpenRecent",
+        {
+          "create_new_window": false
+        }
+      ]
     },
+    "bindings": {
+      "alt-o": [
+        "projects::OpenRecent",
+        {
+          "create_new_window": false
+        }
+      ],
+      "alt-shift-o": [
+        "projects::OpenRecent",
+        {
+          "create_new_window": true
+        }
+      ]
+    }
+  },
+  {
+    "context": "ProjectPanel",
+    "unbind": {
+      "ctrl-alt-n": "project_panel::NewDirectory",
+      "f2": "project_panel::Rename",
+      "shift-f6": "project_panel::Rename"
+    },
+    "bindings": {
+      "ctrl-shift-n": "project_panel::NewDirectory",
+      "f2": "project_panel::Rename"
+    }
   },
   {
     "context": "Editor",
@@ -26,87 +55,47 @@
         {
           "replace_newest": false
         }
-      ]
-    }
-  },
-  {
-    "bindings": {
-      "ctrl-d": "editor::DuplicateSelection"
-    }
-  },
-  {
-    "context": "ProjectPanel",
-    "bindings": {
-      "ctrl-shift-n": "project_panel::NewDirectory"
-    }
-  },
-  {
-    "context": "ProjectPanel",
-    "unbind": {
-      "ctrl-alt-n": "project_panel::NewDirectory"
-    }
-  },
-  {
-    "context": "Editor",
-    "bindings": {
-      "alt-d": "editor::GoToDefinition"
-    }
-  },
-  {
-    "context": "Editor",
-    "unbind": {
-      "f12": "editor::GoToDefinition"
-    }
-  },
-  {
-    "bindings": {
-      "ctrl-shift-o": "workspace::Open"
-    }
-  },
-  {
-    "unbind": {
-      "ctrl-k ctrl-o": "workspace::Open"
-    }
-  },
-  {
-    "context": "Editor",
-    "bindings": {
-      "ctrl-#": [
-        "editor::ToggleComments",
-        {
-          "advance_downwards": false,
-          "comment_empty_lines": true
-        }
-      ]
-    }
-  },
-  {
-    "context": "Editor",
-    "unbind": {
+      ],
+      "f12": "editor::GoToDefinition",
       "ctrl-k ctrl-c": [
         "editor::ToggleComments",
         {
           "advance_downwards": false,
           "comment_empty_lines": true
         }
-      ]
+      ],
+      "ctrl-b": "editor::GoToDefinition",
+      "ctrl-y": "editor::DeleteLine",
+      "alt-shift-o": "editor::OrganizeImports",
+      "f2": "editor::GoToDiagnostic",
+      "shift-f6": "editor::Rename"
+    },
+    "bindings": {
+      "alt-d": "editor::GoToDefinition",
+      "ctrl-#": [
+        "editor::ToggleComments",
+        {
+          "advance_downwards": false,
+          "comment_empty_lines": true
+        }
+      ],
+      "ctrl-alt-shift-y": "editor::DeleteLine",
+      "f2": "editor::Rename"
     }
   },
   {
-    "context": "Editor && edit_prediction && edit_prediction_mode == eager && !showing_completions",
-    "bindings": {
-      "alt-q": "editor::AcceptEditPrediction"
+    "context": "Editor && mode == full",
+    "unbind": {
+      "ctrl-shift-o": "outline::Toggle"
     }
   },
   {
     "context": "Editor && edit_prediction && edit_prediction_mode == eager && !showing_completions",
     "unbind": {
       "tab": "editor::AcceptEditPrediction"
-    }
-  },
-  {
-    "unbind": {
-      "ctrl-q": "zed::Quit"
+    },
+    "bindings": {
+      "alt-q": "editor::AcceptEditPrediction"
     }
   }
 ]
