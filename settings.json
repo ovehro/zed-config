@@ -1,0 +1,65 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "git_panel": {
+    "tree_view": true
+  },
+  "show_signature_help_after_edits": false,
+  "snippet_sort_order": "top",
+  "completions": {
+    "words": "disabled",
+    "words_min_length": 0,
+    "lsp": true
+  },
+  "inlay_hints": {
+    "show_parameter_hints": false,
+    "scroll_debounce_ms": 0,
+    "edit_debounce_ms": 0,
+    "show_background": false,
+    "show_other_hints": false,
+    "show_value_hints": false,
+    "enabled": true,
+    "show_type_hints": true
+  },
+  "autosave": {
+    "after_delay": {
+      "milliseconds": 300
+    }
+  },
+  "show_completions_on_input": true,
+  "ui_font_size": 16,
+  "buffer_font_size": 15,
+  "theme": {
+    "mode": "system",
+    "light": "One Light",
+    "dark": "One Dark",
+  },
+  "languages": {
+    "Rust": {
+      "snippet_sort_order": "bottom"
+    }
+  },
+  "lsp": {
+    "rust-analyzer": {
+      "initialization_options": {
+        "completion": {
+          "snippets": {
+            "custom": {}
+          },
+          "postfix": {
+            "enable": false
+          },
+          "autoimport": {
+            "enable": true
+          }
+        }
+      }
+    }
+  },
+}

@@ -1,0 +1,11 @@
+/*
+!/.gitignore
+!/.gitattributes
+!/settings.json
+!/keymap.json
+!/tasks.json
+!/debug.json
+!/themes/
+!/themes/**
+!/snippets/
+!/snippets/**
