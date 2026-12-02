@@ -173,5 +173,29 @@
     "unbind": {
       "ctrl-w": "editor::SelectLargerSyntaxNode"
     }
+  },
+  {
+    "context": "Editor && mode == full",
+    "unbind": {
+      "ctrl-p": "editor::ShowSignatureHelp"
+    }
+  },
+  {
+    "context": "Editor && (showing_code_actions || showing_completions)",
+    "unbind": {
+      "ctrl-p": "editor::ContextMenuPrevious"
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "alt-shift-enter": "editor::ToggleCodeActions"
+    }
+  },
+  {
+    "context": "Editor",
+    "unbind": {
+      "ctrl-.": "editor::ToggleCodeActions"
+    }
   }
 ]
